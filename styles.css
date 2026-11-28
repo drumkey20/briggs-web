@@ -391,7 +391,7 @@ nav a:hover {
 }
 
 .repertoire {
-  margin-top: 1.25rem;
+  grid-column: 1 / -1;
   border: 1px solid var(--line);
   background: var(--paper);
   border-radius: 2px;
@@ -423,15 +423,20 @@ nav a:hover {
 }
 
 .repertoire-styles {
-  padding: 0 1rem 1rem;
+  display: grid;
+  gap: 1rem 2rem;
+  padding: 0.25rem 1rem 1rem;
 }
 
-.repertoire-group {
-  margin-top: 0.9rem;
-}
+@media (min-width: 800px) {
+  .repertoire-styles {
+    grid-template-columns: 1fr 1fr;
+  }
 
-.repertoire-group:first-child {
-  margin-top: 0.25rem;
+  /* Pop vľavo cez dva riadky; Rock a Blues pod sebou vpravo */
+  .repertoire-group:first-child {
+    grid-row: span 2;
+  }
 }
 
 .repertoire-group h3 {
