@@ -1,4 +1,14 @@
 /* Copyright (c) 2026 BRIGGS. Všetky práva vyhradené. */
+
+/* Písmo Anton (SIL Open Font License, text licencie: fonts/OFL-Anton.txt) */
+@font-face {
+  font-family: "Anton";
+  src: url("fonts/anton-latin-ext.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -6,12 +16,16 @@
 }
 
 :root {
-  --ink: #141414;
-  --paper: #fff;
-  --soft: #efeeec;
-  --red: #9b1212;
-  --mute: #5c5a56;
-  --line: #bdbbb6;
+  color-scheme: dark;
+  --bg: #16110f;          /* hlavné tmavé pozadie (teplá espresso) */
+  --bg2: #201915;         /* pozadie striedajúcich sa sekcií */
+  --text: #f1ebe3;        /* text */
+  --mute: #b3a89c;        /* menej dôležitý text */
+  --line: #3d332d;        /* čiary a rámiky */
+  --red: #9b1212;         /* červená značky: tlačidlá, plocha Kontakt */
+  --red-hover: #c4201f;   /* červená pri nabehnutí myšou */
+  --red-hi: #ff7a6b;      /* svetlá červená pre text a rámy na tmavom */
+  --display: Anton, Impact, "Arial Narrow Bold", "Helvetica Neue", Arial, sans-serif;
   --side: max(1.25rem, calc((100% - 1100px) / 2));
 }
 
@@ -25,8 +39,8 @@ html {
 body {
   margin: 0;
   font: 1rem/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
+  background: var(--bg);
 }
 
 img {
@@ -40,7 +54,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--red-hi);
   outline-offset: 3px;
 }
 
@@ -51,8 +65,8 @@ a {
   left: 0.5rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--ink);
-  color: #fff;
+  background: var(--text);
+  color: var(--bg);
   font-weight: 700;
 }
 
@@ -61,25 +75,26 @@ a {
 }
 
 .skip:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--bg);
 }
 
 h1,
 h2 {
   margin: 0 0 1rem;
-  font-family: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.8vw, 3.75rem);
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  line-height: 1;
 }
 
 h2 {
-  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  font-size: clamp(2.1rem, 5.4vw, 3.1rem);
 }
 
 p {
@@ -101,13 +116,14 @@ header {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.4rem var(--side);
-  background: var(--paper);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
 .logo img {
   width: 60px;
-  mix-blend-mode: multiply;
+  /* tenký svetlý okraj, aby čierne trsátko nezapadlo do tmavého pozadia */
+  filter: drop-shadow(0 0 1px rgba(241, 235, 227, 0.7));
 }
 
 nav {
@@ -127,7 +143,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--red);
+  color: var(--red-hi);
   text-decoration: underline;
 }
 
@@ -171,13 +187,14 @@ nav a:hover {
 }
 
 .btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--red-hover);
+  border-color: var(--red-hover);
 }
 
 .btn-line {
+  border-color: var(--red-hi);
   background: transparent;
-  color: var(--red);
+  color: var(--red-hi);
 }
 
 .btn-line:hover {
@@ -191,38 +208,81 @@ nav a:hover {
 }
 
 .btn-light:hover {
+  border-color: #fff;
   background: transparent;
   color: #fff;
 }
 
-/* Úvod */
+/* Úvod: živá fotka s nadpisom */
 .hero {
   display: grid;
-  gap: 1.5rem;
-  align-items: center;
-  padding-top: 1.5rem;
+  padding: 0;
+  background: var(--bg);
 }
 
 .hero-photo {
-  order: -1;
   width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 60% 40%;
 }
 
-@media (min-width: 920px) {
+.hero-text {
+  padding: 1.75rem var(--side) 3rem;
+}
+
+.hero-text p {
+  color: var(--mute);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 1000px) {
   .hero {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 2rem;
-    padding-top: 2.5rem;
+    height: clamp(30rem, 44vw, 42rem);
+    overflow: hidden;
+  }
+
+  /* fotka je vpravo, nadpis vľavo na tmavom pozadí */
+  .hero-photo,
+  .hero-text,
+  .hero::after {
+    grid-area: 1 / 1;
   }
 
   .hero-photo {
-    order: 0;
+    justify-self: end;
+    width: 72%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 40%;
+  }
+
+  /* plynulé zatmenie ľavého okraja a spodku fotky do pozadia */
+  .hero::after {
+    content: "";
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(0deg, var(--bg) 0%, rgba(22, 17, 15, 0) 20%),
+      linear-gradient(90deg, var(--bg) 0%, var(--bg) 29%, rgba(22, 17, 15, 0.55) 40%, rgba(22, 17, 15, 0) 58%);
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    max-width: calc(var(--side) + min(30rem, 42vw));
+    padding: 3rem 0 3rem var(--side);
+  }
+
+  .hero-text p {
+    color: var(--text);
   }
 }
 
 /* Galéria */
 .soft {
-  background: var(--soft);
+  background: var(--bg2);
 }
 
 .grid {
@@ -283,7 +343,7 @@ nav a:hover {
   display: block;
   text-decoration: none;
   border: 1px solid var(--line);
-  background: var(--soft);
+  background: var(--bg2);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -303,7 +363,7 @@ nav a:hover {
 }
 
 .video-card:hover h3 {
-  color: var(--red);
+  color: var(--red-hi);
   text-decoration: underline;
 }
 
@@ -353,7 +413,7 @@ nav a:hover {
 
 .gig-date {
   font-weight: 900;
-  color: var(--red);
+  color: var(--red-hi);
   white-space: nowrap;
 }
 
@@ -390,10 +450,16 @@ nav a:hover {
   }
 }
 
+.about-photo {
+  width: 100%;
+  align-self: start;
+  border: 1px solid var(--line);
+}
+
 .repertoire {
   grid-column: 1 / -1;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--bg2);
   border-radius: 2px;
 }
 
@@ -414,7 +480,7 @@ nav a:hover {
 .repertoire summary::after {
   content: "+";
   font-size: 1.25rem;
-  color: var(--red);
+  color: var(--red-hi);
   font-weight: 900;
 }
 
@@ -445,7 +511,7 @@ nav a:hover {
   border-bottom: 1px solid var(--line);
   font-size: 0.92rem;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .repertoire ul {
@@ -464,7 +530,7 @@ nav a:hover {
   grid-template-columns: 1fr;
   gap: 0 1.5rem;
   align-content: start;
-  margin: 0;
+  margin: 2rem 0 0;
 }
 
 @media (min-width: 480px) {
@@ -513,11 +579,6 @@ footer .cookies-info {
   padding-top: 0.6rem;
   border-top: 1px solid var(--line);
   font-size: 0.85rem;
-}
-
-footer .cookies-info a {
-  margin-left: 0.5rem;
-  font-weight: 700;
 }
 
 /* Lightbox */
@@ -575,276 +636,7 @@ footer .cookies-info a {
 
 .lightbox-close:hover {
   background: #fff;
-  color: var(--ink);
-}
-
-/* Plávajúce tlačidlo a dialógy cookies */
-.cookie-fab {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  background: #f4f5f4;
-  color: #1f2925;
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(20, 20, 20, 0.12);
-}
-
-.cookie-fab:hover {
-  background: #fff;
-  color: var(--red);
-}
-
-.cookie-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  background: #1f2925;
-  color: #f4f5f4;
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.cookie-dialog {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 31rem;
-  max-height: 90dvh;
-  overflow-y: auto;
-  padding: 1.5rem 1.75rem;
-  border-radius: 16px;
-  background: #f4f5f4;
-  color: #1f2925;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-}
-
-.cookie-dialog-wide {
-  max-width: 34rem;
-}
-
-.cookie-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.cookie-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.cookie-dialog h2 {
-  margin: 0;
-  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #1f2925;
-}
-
-.cookie-x {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  text-decoration: none;
-  color: #6b726e;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.cookie-x:hover {
-  background: rgba(0, 0, 0, 0.07);
-  color: #1f2925;
-}
-
-.cookie-lead {
-  margin: 0 0 0.6rem;
-  max-width: none;
-  color: #4b5550;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.cookie-note {
-  margin: 0 0 1.25rem;
-  max-width: none;
-  color: #6b726e;
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.cookie-actions-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-}
-
-.cookie-actions-end {
-  margin-top: 1.25rem;
-}
-
-.cookie-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.1rem;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-  text-align: center;
-}
-
-.cookie-btn-ghost {
-  background: #f4f5f4;
-  color: var(--red);
-  border: 1px solid var(--red);
-}
-
-.cookie-btn-ghost:hover {
-  background: var(--red);
-  color: #fff;
-}
-
-.cookie-btn-solid {
-  background: var(--red);
-  color: #fff;
-  border: 1px solid var(--red);
-}
-
-.cookie-btn-solid:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.cookie-sublink-wrap {
-  margin-top: 1rem;
-  text-align: center;
-}
-
-.cookie-sublink {
-  color: #5b6660;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.cookie-sublink:hover {
-  text-decoration: underline;
-  color: #1f2925;
-}
-
-.cookie-categories {
-  margin-top: 1rem;
-  border-top: 1px solid #dfe4e1;
-}
-
-.cookie-cat {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid #dfe4e1;
-}
-
-.cookie-cat-top {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.cookie-cat strong {
-  font-size: 0.98rem;
-  color: #1f2925;
-}
-
-.cookie-badge {
-  padding: 0.15rem 0.45rem;
-  border-radius: 6px;
-  background: #f2dcdc;
-  color: var(--red);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-}
-
-.cookie-cat-text p {
-  margin: 0;
-  max-width: none;
-  color: #5b6660;
-  font-size: 0.86rem;
-  line-height: 1.45;
-}
-
-.cookie-switch {
-  position: relative;
-  display: inline-block;
-  width: 3.1rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-}
-
-.cookie-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.cookie-slider {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: #d2d6d4;
-  transition: background-color 0.15s ease;
-  cursor: pointer;
-}
-
-.cookie-slider::before {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 0.2rem;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease;
-}
-
-.cookie-switch input:checked + .cookie-slider {
-  background: var(--red);
-}
-
-.cookie-switch input:checked + .cookie-slider::before {
-  transform: translateX(1.35rem);
-}
-
-.cookie-switch input:disabled + .cookie-slider {
-  opacity: 0.65;
-  cursor: default;
-}
-
-.cookie-dialog :focus-visible {
-  outline-color: var(--red);
+  color: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -852,9 +644,7 @@ footer .cookies-info a {
     scroll-behavior: auto;
   }
 
-  .btn,
-  .cookie-slider,
-  .cookie-slider::before {
+  .btn {
     transition: none;
   }
 }

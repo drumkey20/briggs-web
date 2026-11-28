@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="author" content="BRIGGS">
   <meta name="copyright" content="Copyright © 2026 BRIGGS. Všetky práva vyhradené.">
   <meta name="description" content="BRIGGS – živá rocková kapela na oslavy, festivaly, klubové koncerty a firemné akcie. Dohodnite si termín.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#9b1212">
+  <meta name="theme-color" content="#16110f">
   <title>BRIGGS – živá hudba na vaše akcie</title>
 
   <!-- ADRESA STRÁNKY: po kúpe vlastnej domény zmeňte "https://briggsband.ddns.net" na novú adresu
@@ -30,6 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="images/favicon_trsatko.png" type="image/png">
+  <link rel="preload" href="fonts/anton-latin-ext.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
   <!-- Štruktúrované dáta pre Google (kapela + nadchádzajúci koncert).
@@ -88,7 +89,7 @@
 
   <header>
     <a class="logo" href="#uvod" aria-label="BRIGGS – späť hore">
-      <img src="images/logo_trsatko.webp" width="240" height="235" alt="BRIGGS music rock band">
+      <img src="images/logo_trsatko_alpha.webp" width="240" height="235" alt="BRIGGS music rock band">
     </a>
     <nav aria-label="Hlavné menu">
       <a href="#uvod">Úvod</a>
@@ -103,7 +104,8 @@
 
   <main id="obsah">
     <section id="uvod" class="hero">
-      <div>
+      <img class="hero-photo" src="images/hero-live-1600.webp" srcset="images/hero-live-800.webp 800w, images/hero-live-1600.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="Spevák a speváčka BRIGGS spievajú spolu pri mikrofóne na živom vystúpení">
+      <div class="hero-text">
         <h1>Živá hudba, ktorá rozhýbe vašu akciu</h1>
         <p>BRIGGS hrá na oslavách, festivaloch, v kluboch aj na firemných večeroch. Napíšte nám a dohodneme termín.</p>
         <p class="buttons">
@@ -111,7 +113,6 @@
           <a class="btn btn-line" href="#galeria">Pozrieť fotky</a>
         </p>
       </div>
-      <img class="hero-photo" src="images/Briggs.webp" width="960" height="772" fetchpriority="high" alt="Skupina BRIGGS: šesť členov na spoločnej fotke">
     </section>
 
     <section id="galeria" class="soft">
@@ -190,15 +191,16 @@
         <h2>O nás</h2>
         <p>BRIGGS je šesťčlenná skupina so živým zvukom. Na pódiu hráme obľúbené skladby, ktoré rozospievajú publikum – od klubov až po obecné slávnosti a festivaly.</p>
         <p>Prispôsobíme sa vašej akcii a dohodneme sa na dĺžke programu aj na výbere skladieb.</p>
+        <dl class="members">
+          <div><dt>Spev</dt><dd>Janka Blahušiaková</dd></div>
+          <div><dt>Gitara a spev</dt><dd>Jozef Sekanina</dd></div>
+          <div><dt>Gitara</dt><dd>Róbert Minárik</dd></div>
+          <div><dt>Basgitara</dt><dd>Ivan Hulej</dd></div>
+          <div><dt>Bicie</dt><dd>Peter Mydlo</dd></div>
+          <div><dt>Klávesy a spev</dt><dd>Dušan Duda</dd></div>
+        </dl>
       </div>
-      <dl class="members">
-        <div><dt>Spev</dt><dd>Janka Blahušiaková</dd></div>
-        <div><dt>Gitara a spev</dt><dd>Jozef Sekanina</dd></div>
-        <div><dt>Gitara</dt><dd>Róbert Minárik</dd></div>
-        <div><dt>Basgitara</dt><dd>Ivan Hulej</dd></div>
-        <div><dt>Bicie</dt><dd>Peter Mydlo</dd></div>
-        <div><dt>Klávesy a spev</dt><dd>Dušan Duda</dd></div>
-      </dl>
+      <img class="about-photo" src="images/Briggs.webp" width="960" height="772" loading="lazy" decoding="async" alt="Skupina BRIGGS: šesť členov na spoločnej fotke">
       <details id="repertoar" class="repertoire">
         <summary>Repertoár podľa štýlu</summary>
         <div class="repertoire-styles">
@@ -274,119 +276,8 @@
 
   <footer>
     <p>© 2026 BRIGGS – Všetky práva vyhradené. Obsah, grafika a kód sú duševným vlastníctvom autora; kopírovanie bez súhlasu je zakázané.</p>
-    <p class="cookies-info">
-      Táto webová stránka aktuálne neukladá sledovacie cookies; nastavenia sú pripravené pre prípadné neskoršie doplnenie analytiky.
-      <a href="#cookies">Nastavenia cookies</a>
-    </p>
+    <p class="cookies-info">Táto webová stránka neukladá sledovacie cookies.</p>
   </footer>
-
-  <!-- PLÁVAJÚCE TLAČIDLO A NASTAVENIA COOKIES (čisté HTML + CSS bez JS) -->
-  <a class="cookie-fab" href="#cookies" aria-label="Nastavenia cookies">
-    <span class="cookie-icon" aria-hidden="true">☺</span>
-    <span>Cookies</span>
-  </a>
-
-  <div id="cookies" class="lightbox" role="dialog" aria-labelledby="cookies-nadpis">
-    <a href="#_" class="lightbox-bg" aria-label="Zavrieť"></a>
-    <div class="cookie-dialog">
-      <div class="cookie-head">
-        <div class="cookie-title-wrap">
-          <span class="cookie-icon" aria-hidden="true">☺</span>
-          <h2 id="cookies-nadpis">Používame cookies</h2>
-        </div>
-        <a href="#_" class="cookie-x" aria-label="Zavrieť">✕</a>
-      </div>
-      <p class="cookie-lead">
-        Aby všetko fungovalo tak, ako má, a aby sme vedeli, čo zlepšiť. Vyberiete si sami – a kedykoľvek to môžete zmeniť.
-      </p>
-      <p class="cookie-note">
-        Na tejto stránke aktuálne nebežia žiadne analytické, marketingové ani personalizačné skripty; kategórie sú pripravené pre budúcu analýzu.
-      </p>
-      <div class="cookie-actions-row">
-        <a class="cookie-btn cookie-btn-ghost" href="#_">Odmietnuť</a>
-        <a class="cookie-btn cookie-btn-solid" href="#_">Prijať všetko</a>
-      </div>
-      <div class="cookie-sublink-wrap">
-        <a class="cookie-sublink" href="#cookies-nastavenia">Prispôsobiť nastavenia</a>
-      </div>
-    </div>
-  </div>
-
-  <div id="cookies-nastavenia" class="lightbox" role="dialog" aria-labelledby="cookies-set-nadpis">
-    <a href="#_" class="lightbox-bg" aria-label="Zavrieť"></a>
-    <div class="cookie-dialog cookie-dialog-wide">
-      <div class="cookie-head">
-        <div class="cookie-title-wrap">
-          <span class="cookie-icon" aria-hidden="true">☺</span>
-          <h2 id="cookies-set-nadpis">Nastavenia cookies</h2>
-        </div>
-        <a href="#_" class="cookie-x" aria-label="Zavrieť">✕</a>
-      </div>
-      <p class="cookie-lead">
-        Vyberte si, čo môžeme používať. Nevyhnutné cookies sú vždy zapnuté, zvyšok zapnete, len ak chcete, a kedykoľvek to viete zmeniť.
-      </p>
-
-      <div class="cookie-categories">
-        <div class="cookie-cat">
-          <div class="cookie-cat-text">
-            <div class="cookie-cat-top">
-              <strong>Nevyhnutné</strong>
-              <span class="cookie-badge">VŽDY ZAPNUTÉ</span>
-            </div>
-            <p>Bez nich stránka správne nefunguje – zabezpečujú bezpečnosť spojenia a doručenie obsahu. Nedajú sa vypnúť.</p>
-          </div>
-          <label class="cookie-switch" aria-label="Nevyhnutné cookies (vždy zapnuté)">
-            <input type="checkbox" checked disabled>
-            <span class="cookie-slider"></span>
-          </label>
-        </div>
-
-        <div class="cookie-cat">
-          <div class="cookie-cat-text">
-            <div class="cookie-cat-top">
-              <strong>Analytické</strong>
-            </div>
-            <p>Anonymne meriame, ako sa stránka používa, aby sme ju mohli zlepšovať.</p>
-          </div>
-          <label class="cookie-switch" aria-label="Analytické cookies">
-            <input type="checkbox">
-            <span class="cookie-slider"></span>
-          </label>
-        </div>
-
-        <div class="cookie-cat">
-          <div class="cookie-cat-text">
-            <div class="cookie-cat-top">
-              <strong>Marketingové</strong>
-            </div>
-            <p>Pomáhajú ukázať relevantnejší obsah a merať dosah kampaní.</p>
-          </div>
-          <label class="cookie-switch" aria-label="Marketingové cookies">
-            <input type="checkbox">
-            <span class="cookie-slider"></span>
-          </label>
-        </div>
-
-        <div class="cookie-cat">
-          <div class="cookie-cat-text">
-            <div class="cookie-cat-top">
-              <strong>Personalizácia</strong>
-            </div>
-            <p>Zapamätajú si vaše nastavenia, ako je jazyk, región či naposledy zobrazené položky.</p>
-          </div>
-          <label class="cookie-switch" aria-label="Personalizačné cookies">
-            <input type="checkbox">
-            <span class="cookie-slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="cookie-actions-row cookie-actions-end">
-        <a class="cookie-btn cookie-btn-ghost" href="#_">Uložiť výber</a>
-        <a class="cookie-btn cookie-btn-solid" href="#_">Prijať všetko</a>
-      </div>
-    </div>
-  </div>
 
   <!-- LIGHTBOX PRE GALÉRIU A PLAGÁTY (čisté CSS bez JS) -->
   <div id="foto-jaj" class="lightbox" role="dialog" aria-label="Spevák a speváčka pri mikrofóne">
