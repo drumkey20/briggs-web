@@ -103,7 +103,7 @@ p {
 }
 
 section {
-  padding: 3.5rem var(--side);
+  padding: clamp(2.5rem, 7vw, 3.5rem) var(--side);
 }
 
 /* Hlavička a navigácia */
@@ -130,7 +130,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 0.4rem;
+  gap: 0.1rem 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -171,10 +171,28 @@ nav a:hover {
   margin: 1.5rem 0 0;
 }
 
+/* Na úzkych displejoch sú tlačidlá cez celú šírku a nič sa neláme v strede textu */
+@media (max-width: 520px) {
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons .btn {
+    width: 100%;
+  }
+}
+
+/* Menší displej (napr. iPhone so zväčšeným zobrazením): dlhý e-mail zostane v jednom riadku */
+@media (max-width: 380px) {
+  .btn {
+    font-size: 0.95rem;
+  }
+}
+
 .btn {
   display: inline-block;
   max-width: 100%;
-  padding: 0.8rem 1.4rem;
+  padding: 0.8rem clamp(0.9rem, 4vw, 1.4rem);
   border: 2px solid var(--red);
   border-radius: 2px;
   background: var(--red);
@@ -287,7 +305,7 @@ nav a:hover {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
   margin-top: 1.5rem;
 }
@@ -303,18 +321,42 @@ nav a:hover {
   width: 100%;
 }
 
+.grid a {
+  position: relative;
+}
+
 .grid img {
   height: 100%;
   object-fit: cover;
 }
 
-.wide {
-  grid-column: span 2;
+/* Meno člena kapely v pravom dolnom rohu fotky */
+.grid a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.grid-name {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.5rem;
+  font-family: var(--display);
+  font-size: clamp(0.85rem, 2.6vw, 1.3rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
 }
 
 @media (min-width: 800px) {
   .grid {
-    grid-template-columns: repeat(4, 1fr);
     gap: 0.8rem;
   }
 }
@@ -456,56 +498,15 @@ nav a:hover {
   border: 1px solid var(--line);
 }
 
-.repertoire {
-  grid-column: 1 / -1;
-  border: 1px solid var(--line);
-  background: var(--bg2);
-  border-radius: 2px;
-}
-
-.repertoire summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-
-.repertoire summary::-webkit-details-marker {
-  display: none;
-}
-
-.repertoire summary::after {
-  content: "+";
-  font-size: 1.25rem;
-  color: var(--red-hi);
-  font-weight: 900;
-}
-
-.repertoire[open] summary::after {
-  content: "−";
-}
-
+/* Repertoár */
 .repertoire-styles {
   display: grid;
-  gap: 1rem 2rem;
-  padding: 0.25rem 1rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.5rem;
 }
 
-@media (min-width: 800px) {
-  .repertoire-styles {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  /* Pop vľavo cez dva riadky; Rock a Blues pod sebou vpravo */
-  .repertoire-group:first-child {
-    grid-row: span 2;
-  }
-}
-
-.repertoire-group h3 {
+.repertoire h3 {
   margin: 0 0 0.35rem;
   padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--line);
@@ -599,7 +600,7 @@ footer .cookies-info {
 .lightbox img {
   position: relative;
   z-index: 2;
-  max-width: 92vw;
+  max-width: min(92vw, 100%);
   max-height: 86vh;
   max-height: 86dvh;
   border: 2px solid #fff;
