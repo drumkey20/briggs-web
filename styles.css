@@ -138,7 +138,7 @@ header {
   white-space: nowrap;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .brand-kicker {
     display: block;
   }
@@ -186,13 +186,25 @@ nav a:hover {
   }
 }
 
-/* Na telefóne dva vyrovnané riadky menu po štyri odkazy */
+/* Na telefóne dva riadky menu po štyri odkazy a tlačidlá cez celú šírku */
 @media (max-width: 599px) {
   nav {
     display: grid;
     grid-template-columns: repeat(4, auto);
     justify-content: end;
     gap: 0.15rem 0.9rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons .btn {
+    width: 100%;
+  }
+
+  .btn {
+    font-size: 0.95rem;
   }
 }
 
@@ -204,24 +216,6 @@ nav a:hover {
   gap: 0.75rem;
   max-width: none;
   margin: 1.5rem 0 0;
-}
-
-/* Na úzkych displejoch sú tlačidlá cez celú šírku a nič sa neláme v strede textu */
-@media (max-width: 520px) {
-  .buttons {
-    flex-direction: column;
-  }
-
-  .buttons .btn {
-    width: 100%;
-  }
-}
-
-/* Menší displej (napr. iPhone so zväčšeným zobrazením): dlhý e-mail zostane v jednom riadku */
-@media (max-width: 380px) {
-  .btn {
-    font-size: 0.95rem;
-  }
 }
 
 .btn {
@@ -379,7 +373,7 @@ nav a:hover {
 }
 
 /* Na telefóne dva čisté riadky namiesto štyroch zalomených */
-@media (max-width: 600px) {
+@media (max-width: 599px) {
   .next-gig {
     padding: 0.65rem var(--side);
   }
@@ -404,7 +398,7 @@ nav a:hover {
   background: var(--bg2);
 }
 
-#foto {
+.foto {
   padding-top: 1.5rem;
 }
 
@@ -488,7 +482,7 @@ nav a:hover {
   }
 }
 
-@media (min-width: 1020px) {
+@media (min-width: 1000px) {
   .video-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -664,7 +658,7 @@ nav a:hover {
   margin: 2rem 0 0;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 600px) {
   .members {
     grid-template-columns: 1fr 1fr;
   }
