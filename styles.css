@@ -298,6 +298,59 @@ nav a:hover {
   }
 }
 
+/* Pruh s najbližším koncertom pod vrchným pásom */
+.next-gig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  padding: 0.8rem var(--side);
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.next-gig p {
+  max-width: none;
+  margin: 0;
+}
+
+.next-gig-label {
+  color: var(--mute);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.next-gig-main {
+  font-weight: 700;
+}
+
+.next-gig-main strong {
+  margin-right: 0.35rem;
+  color: var(--red-hi);
+  font-weight: 900;
+}
+
+.next-gig-main span {
+  color: var(--mute);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.next-gig-link {
+  margin-left: auto;
+  color: var(--red-hi);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.next-gig-link:hover {
+  text-decoration: underline;
+}
+
 /* Foto */
 .soft {
   background: var(--bg2);
