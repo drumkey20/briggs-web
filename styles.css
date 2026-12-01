@@ -120,6 +120,30 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.brand-kicker {
+  display: none;
+  margin: 0;
+  color: var(--red-hover);
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .brand-kicker {
+    display: block;
+  }
+}
+
 .logo img {
   width: 60px;
   /* tenký svetlý okraj, aby čierne trsátko nezapadlo do tmavého pozadia */
@@ -162,10 +186,21 @@ nav a:hover {
   }
 }
 
+/* Na telefóne dva vyrovnané riadky menu po štyri odkazy */
+@media (max-width: 599px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: end;
+    gap: 0.15rem 0.9rem;
+  }
+}
+
 /* Tlačidlá */
 .buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   max-width: none;
   margin: 1.5rem 0 0;
@@ -209,16 +244,6 @@ nav a:hover {
   border-color: var(--red-hover);
 }
 
-.btn-line {
-  border-color: var(--red-hi);
-  background: transparent;
-  color: var(--red-hi);
-}
-
-.btn-line:hover {
-  color: #fff;
-}
-
 .btn-light {
   border-color: #fff;
   background: #fff;
@@ -254,6 +279,19 @@ nav a:hover {
   font-size: 1.1rem;
 }
 
+.hero-more {
+  align-self: center;
+  color: var(--red-hi);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.hero-more:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
 @media (min-width: 1000px) {
   .hero {
     height: clamp(30rem, 44vw, 42rem);
@@ -273,6 +311,7 @@ nav a:hover {
     height: 100%;
     aspect-ratio: auto;
     object-position: 50% 40%;
+    transform: translateY(-8%);
   }
 
   /* plynulé zatmenie ľavého okraja a spodku fotky do pozadia */
@@ -288,9 +327,9 @@ nav a:hover {
   .hero-text {
     position: relative;
     z-index: 2;
-    align-self: center;
+    align-self: start;
     max-width: calc(var(--side) + min(30rem, 42vw));
-    padding: 3rem 0 3rem var(--side);
+    padding: 1.5rem 0 3rem var(--side);
   }
 
   .hero-text p {
@@ -339,16 +378,25 @@ nav a:hover {
   font-weight: 400;
 }
 
-.next-gig-link {
-  margin-left: auto;
-  color: var(--red-hi);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
+/* Na telefóne dva čisté riadky namiesto štyroch zalomených */
+@media (max-width: 600px) {
+  .next-gig {
+    padding: 0.65rem var(--side);
+  }
 
-.next-gig-link:hover {
-  text-decoration: underline;
+  .next-gig-label {
+    display: none;
+  }
+
+  .next-gig-main {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .next-gig-main span {
+    display: block;
+    font-size: 0.88rem;
+  }
 }
 
 /* Foto */
@@ -356,11 +404,22 @@ nav a:hover {
   background: var(--bg2);
 }
 
+#foto {
+  padding-top: 1.5rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
   margin-top: 1.5rem;
+}
+
+/* Na telefóne dva väčšie stĺpce, aby boli fotky a mená čitateľné */
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .grid a,
@@ -376,6 +435,7 @@ nav a:hover {
 
 .grid a {
   position: relative;
+  aspect-ratio: 6 / 5;
 }
 
 .grid img {
@@ -554,23 +614,40 @@ nav a:hover {
 /* Setlist */
 .setlist-styles {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1.5rem 2.5rem;
   margin-top: 1.5rem;
 }
 
-.setlist h3 {
-  margin: 0 0 0.35rem;
-  padding-bottom: 0.2rem;
+.setlist summary {
+  padding: 0.4rem 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.92rem;
   font-weight: 800;
   color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.setlist summary::-webkit-details-marker {
+  display: none;
+}
+
+.setlist summary::after {
+  content: "+";
+  float: right;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.setlist details[open] summary::after {
+  content: "–";
 }
 
 .setlist ul {
   margin: 0;
-  padding: 0.15rem 0 0 1.2rem;
+  padding: 0.5rem 0 0.75rem 1.2rem;
   color: var(--mute);
   font-size: 0.95rem;
 }
@@ -590,6 +667,12 @@ nav a:hover {
 @media (min-width: 480px) {
   .members {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .members {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -633,6 +716,25 @@ footer .cookies-info {
   padding-top: 0.6rem;
   border-top: 1px solid var(--line);
   font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0 0 1rem;
+  max-width: none;
+}
+
+.footer-links a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--red-hi);
+  text-decoration: underline;
 }
 
 /* Lightbox */
