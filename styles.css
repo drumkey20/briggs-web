@@ -32,7 +32,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 4.5rem;
 }
 
@@ -890,6 +890,6 @@ footer .cookies-info {
     transition: none;
   }
 }
-```[cite: 5, 7]
+```[cite: 5]
 
-Po nahraní na server daj vedieť, či je sekcia vycentrovaná tak akurát a či červený pruh kontaktu zostal mimo záberu pri otvorení bookingu[cite: 7].
+Všetky tri súbory sú teraz po aktualizácii kompletné[cite: 3, 4, 5]. Ak po otestovaní skrolovania na `#akcie` bude ešte niečo treba upraviť, daj vedieť[cite: 8].
