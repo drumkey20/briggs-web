@@ -32,7 +32,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
 }
 
@@ -144,8 +144,13 @@ header {
   }
 }
 
+.logo {
+  flex: 0 0 auto;
+}
+
 .logo img {
   width: 60px;
+  flex: none;
   /* tenký svetlý okraj, aby čierne trsátko nezapadlo do tmavého pozadia */
   filter: drop-shadow(0 0 1px rgba(241, 235, 227, 0.7));
 }
@@ -207,6 +212,30 @@ nav a:hover {
 
   .btn {
     font-size: 0.95rem;
+  }
+}
+
+/* Úzke telefóny (do 420 px): menu ide pod logo, aby sa logo nezmenšovalo */
+@media (max-width: 420px) {
+  html {
+    scroll-padding-top: 9.5rem;
+  }
+
+  header {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    padding-bottom: 0.55rem;
+  }
+
+  nav {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.15rem 0.5rem;
+  }
+
+  nav a {
+    padding: 0.3rem 0;
+    text-align: center;
   }
 }
 
@@ -713,8 +742,6 @@ nav a:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  visibility: visible;
-  opacity: 1;
   min-height: calc(100vh - 5.5rem);
   min-height: calc(100dvh - 5.5rem);
   padding-top: clamp(2rem, 4vw, 3rem);
@@ -890,6 +917,3 @@ footer .cookies-info {
     transition: none;
   }
 }
-```[cite: 5]
-
-Všetky tri súbory sú teraz po aktualizácii kompletné[cite: 3, 4, 5]. Ak po otestovaní skrolovania na `#akcie` bude ešte niečo treba upraviť, daj vedieť[cite: 8].
