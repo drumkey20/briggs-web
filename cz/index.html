@@ -107,6 +107,12 @@
       </a>
       <p class="brand-kicker">BRIGGS Cover Band</p>
     </div>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Přepnout menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
     <nav aria-label="Hlavní menu">
       <a href="#foto">Foto</a>
       <a href="#video">Video</a>
@@ -393,6 +399,14 @@
     <img src="../images/plagat_Kostany.webp" loading="lazy" decoding="async" alt="Plakát akcie BRIGGS – 17. 10. 2026 Obec Košťany nad Turcom">
     <a href="#_" class="lightbox-close" aria-label="Zavřít">✕</a>
   </div>
+
+  <script>
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('menu-toggle').checked = false;
+      });
+    });
+  </script>
 
 </body>
 </html>
