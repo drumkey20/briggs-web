@@ -26,6 +26,7 @@
   --red-hover: #c4201f;   /* červená pri nabehnutí myšou */
   --red-hi: #ff7a6b;      /* svetlá červená pre text a rámy na tmavom */
   --display: Anton, Impact, "Arial Narrow Bold", "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;         /* zaoblenie rámov fotiek a kariet */
   --side: max(1.25rem, calc((100% - 1100px) / 2));
 }
 
@@ -291,12 +292,13 @@ nav a:hover {
   margin: 1.5rem 0 0;
 }
 
+/* Tlačidlá – pôvodné farby, zaoblené rohy podľa predlohy */
 .btn {
   display: inline-block;
   max-width: 100%;
   padding: 0.8rem clamp(0.9rem, 4vw, 1.4rem);
   border: 2px solid var(--red);
-  border-radius: 2px;
+  border-radius: 10px;
   background: var(--red);
   color: #fff;
   font-weight: 700;
@@ -515,6 +517,7 @@ nav a:hover {
 .gig-poster {
   display: block;
   overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .grid img,
@@ -525,6 +528,7 @@ nav a:hover {
 .grid a {
   position: relative;
   aspect-ratio: 6 / 5;
+  border: 1px solid var(--line);
 }
 
 .grid img {
@@ -588,7 +592,7 @@ nav a:hover {
   text-decoration: none;
   border: 1px solid var(--line);
   background: var(--bg2);
-  border-radius: 2px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -698,6 +702,7 @@ nav a:hover {
   width: 100%;
   align-self: start;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 /* Setlist */
@@ -781,13 +786,8 @@ nav a:hover {
 
 /* Pre usporiadateľov / Booking */
 .booking {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - 5.5rem);
-  min-height: calc(100dvh - 5.5rem);
   padding-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
 .booking p {
@@ -803,17 +803,20 @@ nav a:hover {
   margin: 1.25rem 0 0;
 }
 
+/* Každá karta Booking sekcie je samostatná: vlastný rámik a oblé rohy */
 .booking-grid {
   display: grid;
-  gap: 1px;
+  gap: 0.75rem;
   margin: 1.5rem 0 0;
-  border: 1px solid var(--line);
-  background: var(--line);
 }
 
 .booking-grid article {
   padding: 1rem 1.2rem 1.1rem;
-  background: var(--bg2);
+  background: var(--bg);
+  /* svetlejší rámik + jemný tieň, aby bol vidieť aj spodný okraj karty */
+  border: 1px solid #51453c;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
 .booking-grid h3 {
@@ -914,6 +917,7 @@ footer .cookies-info {
   max-height: 86vh;
   max-height: 86dvh;
   border: 2px solid #fff;
+  border-radius: var(--radius);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
 }
 
@@ -942,7 +946,7 @@ footer .cookies-info {
   text-decoration: none;
   font-weight: 900;
   font-size: 1.2rem;
-  border-radius: 2px;
+  border-radius: 50%;
 }
 
 .lightbox-close:hover {
