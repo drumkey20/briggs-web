@@ -150,8 +150,19 @@ header {
 }
 
 /* Hamburger menu toggle & button */
+/* Zaškrtávač je len skrytý (nie display:none), aby sa k menu dalo dostať klávesnicou */
 .menu-toggle {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-toggle:focus-visible ~ .hamburger-btn {
+  outline: 3px solid var(--red-hi);
+  outline-offset: 4px;
 }
 
 .hamburger-btn {
@@ -260,6 +271,13 @@ nav a:hover {
 @media (max-width: 420px) {
   html {
     scroll-padding-top: 5.5rem;
+  }
+}
+
+/* Od 600 px je hlavička vyššia (väčšie logo), nadpis sekcie sa nesmie schovať pod ňu */
+@media (min-width: 600px) {
+  html {
+    scroll-padding-top: 6rem;
   }
 }
 
