@@ -128,20 +128,14 @@ header {
 }
 
 .brand-kicker {
-  display: none;
+  display: block;
   margin: 0;
   color: var(--red-hover);
-  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-size: clamp(0.75rem, 2.2vw, 1.3rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
   white-space: nowrap;
-}
-
-@media (min-width: 1000px) {
-  .brand-kicker {
-    display: block;
-  }
 }
 
 .logo {
