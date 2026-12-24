@@ -1,13 +1,34 @@
-# BRIGGS Cover Band
+# BRIGGS – Rocková cover kapela z Martina
 
-- Web: https://briggsband.ddns.net/
-- Česká verzia: https://briggsband.ddns.net/cz/
+> Rocková cover kapela BRIGGS z Martina (Turiec, Slovensko). Živé koncerty, klasický rock a pop-rockový repertoár.
+
+## Základné údaje
+- Web (SK): https://briggsband.ddns.net/
+- Web (CZ): https://briggsband.ddns.net/cz/
 - Sitemap: https://briggsband.ddns.net/sitemap.xml
 - Robots: https://briggsband.ddns.net/robots.txt
-- Typ projektu: rocková cover kapela (Martin, Slovensko)
+- Lokalita: Martin, Slovensko
+- Žáner: Rock / Pop Rock / Cover band
 
-## Sekcie a kotvy
-- Doplň podľa výstupu `grep -oE 'id="[^"]+"' index.html cz/index.html` (napr. `#foto`, `#video`, `#akce`, `#kontakt`).
+## Sekcie a kotvy (SK)
+- https://briggsband.ddns.net/#uvod
+- https://briggsband.ddns.net/#o-nas
+- https://briggsband.ddns.net/#foto
+- https://briggsband.ddns.net/#video
+- https://briggsband.ddns.net/#akce
+- https://briggsband.ddns.net/#setlist
+- https://briggsband.ddns.net/#usporiadatelia
+- https://briggsband.ddns.net/#kontakt
+
+## Sekcie a kotvy (CZ)
+- https://briggsband.ddns.net/cz/#uvod
+- https://briggsband.ddns.net/cz/#o-nas
+- https://briggsband.ddns.net/cz/#foto
+- https://briggsband.ddns.net/cz/#video
+- https://briggsband.ddns.net/cz/#akce
+- https://briggsband.ddns.net/cz/#setlist
+- https://briggsband.ddns.net/cz/#poradatele
+- https://briggsband.ddns.net/cz/#kontakt
 
 ## Kontakty a siete
 - E-mail: briggs.cover.band@gmail.com
