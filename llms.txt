@@ -3,38 +3,38 @@
 > Rocková cover kapela BRIGGS z Martina (Turiec, Slovensko). Živé koncerty, klasický rock a pop-rockový repertoár.
 
 ## Základné údaje
-- Web (SK): https://briggsband.ddns.net/
-- Web (CZ): https://briggsband.ddns.net/cz/
-- Sitemap: https://briggsband.ddns.net/sitemap.xml
-- Robots: https://briggsband.ddns.net/robots.txt
+- [Web (SK)](https://briggsband.ddns.net/)
+- [Web (CZ)](https://briggsband.ddns.net/cz/)
+- [Sitemap](https://briggsband.ddns.net/sitemap.xml)
+- [Robots](https://briggsband.ddns.net/robots.txt)
 - Lokalita: Martin, Slovensko
 - Žáner: Rock / Pop Rock / Cover band
 
 ## Sekcie a kotvy (SK)
-- https://briggsband.ddns.net/#uvod
-- https://briggsband.ddns.net/#o-nas
-- https://briggsband.ddns.net/#foto
-- https://briggsband.ddns.net/#video
-- https://briggsband.ddns.net/#akce
-- https://briggsband.ddns.net/#setlist
-- https://briggsband.ddns.net/#usporiadatelia
-- https://briggsband.ddns.net/#kontakt
+- [uvod](https://briggsband.ddns.net/#uvod)
+- [o-nas](https://briggsband.ddns.net/#o-nas)
+- [foto](https://briggsband.ddns.net/#foto)
+- [video](https://briggsband.ddns.net/#video)
+- [akcie](https://briggsband.ddns.net/#akcie)
+- [setlist](https://briggsband.ddns.net/#setlist)
+- [usporiadatelia](https://briggsband.ddns.net/#usporiadatelia)
+- [kontakt](https://briggsband.ddns.net/#kontakt)
 
 ## Sekcie a kotvy (CZ)
-- https://briggsband.ddns.net/cz/#uvod
-- https://briggsband.ddns.net/cz/#o-nas
-- https://briggsband.ddns.net/cz/#foto
-- https://briggsband.ddns.net/cz/#video
-- https://briggsband.ddns.net/cz/#akce
-- https://briggsband.ddns.net/cz/#setlist
-- https://briggsband.ddns.net/cz/#poradatele
-- https://briggsband.ddns.net/cz/#kontakt
+- [uvod](https://briggsband.ddns.net/cz/#uvod)
+- [o-nas](https://briggsband.ddns.net/cz/#o-nas)
+- [foto](https://briggsband.ddns.net/cz/#foto)
+- [video](https://briggsband.ddns.net/cz/#video)
+- [akce](https://briggsband.ddns.net/cz/#akce)
+- [setlist](https://briggsband.ddns.net/cz/#setlist)
+- [poradatele](https://briggsband.ddns.net/cz/#poradatele)
+- [kontakt](https://briggsband.ddns.net/cz/#kontakt)
 
 ## Kontakty a siete
 - E-mail: briggs.cover.band@gmail.com
 - Telefón: +421 911 283 511
-- Facebook: https://www.facebook.com/p/Briggs-100063162012209/
-- YouTube: https://www.youtube.com/@BRIGGSCoverBand
+- [Facebook](https://www.facebook.com/p/Briggs-100063162012209/)
+- [YouTube](https://www.youtube.com/@BRIGGSCoverBand)
 
 ## Najbližší koncert
 - Podujatie: BRIGGS – koncert vo Včelín Music Bar
