@@ -228,20 +228,20 @@ nav a:hover {
 }
 
 /* When checkbox is checked, show nav */
-.menu-toggle:checked ~ nav {
+#nav-menu:target {
   display: flex;
 }
 
 /* Hamburger animation to X */
-.menu-toggle:checked ~ .hamburger-btn span:nth-child(1) {
+#nav-menu:target ~ .hamburger-btn span:nth-child(1) {
   transform: translateY(9.5px) rotate(45deg);
 }
 
-.menu-toggle:checked ~ .hamburger-btn span:nth-child(2) {
+#nav-menu:target ~ .hamburger-btn span:nth-child(2) {
   opacity: 0;
 }
 
-.menu-toggle:checked ~ .hamburger-btn span:nth-child(3) {
+#nav-menu:target ~ .hamburger-btn span:nth-child(3) {
   transform: translateY(-9.5px) rotate(-45deg);
 }
 
