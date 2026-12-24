@@ -3,32 +3,32 @@
 > Rocková cover kapela BRIGGS z Martina (Turiec, Slovensko). Živé koncerty, klasický rock a pop-rockový repertoár.
 
 ## Základné údaje
-- [Web (SK)](https://briggsband.ddns.net/)
-- [Web (CZ)](https://briggsband.ddns.net/cz/)
-- [Sitemap](https://briggsband.ddns.net/sitemap.xml)
-- [Robots](https://briggsband.ddns.net/robots.txt)
+- [Web (SK)](https://briggsband.pages.dev/)
+- [Web (CZ)](https://briggsband.pages.dev/cz/)
+- [Sitemap](https://briggsband.pages.dev/sitemap.xml)
+- [Robots](https://briggsband.pages.dev/robots.txt)
 - Lokalita: Martin, Slovensko
 - Žáner: Rock / Pop Rock / Cover band
 
 ## Sekcie a kotvy (SK)
-- [uvod](https://briggsband.ddns.net/#uvod)
-- [o-nas](https://briggsband.ddns.net/#o-nas)
-- [foto](https://briggsband.ddns.net/#foto)
-- [video](https://briggsband.ddns.net/#video)
-- [akcie](https://briggsband.ddns.net/#akcie)
-- [setlist](https://briggsband.ddns.net/#setlist)
-- [usporiadatelia](https://briggsband.ddns.net/#usporiadatelia)
-- [kontakt](https://briggsband.ddns.net/#kontakt)
+- [uvod](https://briggsband.pages.dev/#uvod)
+- [o-nas](https://briggsband.pages.dev/#o-nas)
+- [foto](https://briggsband.pages.dev/#foto)
+- [video](https://briggsband.pages.dev/#video)
+- [akcie](https://briggsband.pages.dev/#akcie)
+- [setlist](https://briggsband.pages.dev/#setlist)
+- [usporiadatelia](https://briggsband.pages.dev/#usporiadatelia)
+- [kontakt](https://briggsband.pages.dev/#kontakt)
 
 ## Sekcie a kotvy (CZ)
-- [uvod](https://briggsband.ddns.net/cz/#uvod)
-- [o-nas](https://briggsband.ddns.net/cz/#o-nas)
-- [foto](https://briggsband.ddns.net/cz/#foto)
-- [video](https://briggsband.ddns.net/cz/#video)
-- [akce](https://briggsband.ddns.net/cz/#akce)
-- [setlist](https://briggsband.ddns.net/cz/#setlist)
-- [poradatele](https://briggsband.ddns.net/cz/#poradatele)
-- [kontakt](https://briggsband.ddns.net/cz/#kontakt)
+- [uvod](https://briggsband.pages.dev/cz/#uvod)
+- [o-nas](https://briggsband.pages.dev/cz/#o-nas)
+- [foto](https://briggsband.pages.dev/cz/#foto)
+- [video](https://briggsband.pages.dev/cz/#video)
+- [akce](https://briggsband.pages.dev/cz/#akce)
+- [setlist](https://briggsband.pages.dev/cz/#setlist)
+- [poradatele](https://briggsband.pages.dev/cz/#poradatele)
+- [kontakt](https://briggsband.pages.dev/cz/#kontakt)
 
 ## Kontakty a siete
 - E-mail: briggs.cover.band@gmail.com

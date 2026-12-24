@@ -14,4 +14,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://briggsband.ddns.net/sitemap.xml
+Sitemap: https://briggsband.pages.dev/sitemap.xml
