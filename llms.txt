@@ -1,18 +1,22 @@
-# BRIGGS – Rocková cover kapela z Martina
+# BRIGGS Cover Band
 
-> Rocková cover kapela BRIGGS z Martina (Turiec, Slovensko). Živé koncerty, klasický rock a pop-rockový repertoár.
+- Web: https://briggsband.ddns.net/
+- Česká verzia: https://briggsband.ddns.net/cz/
+- Sitemap: https://briggsband.ddns.net/sitemap.xml
+- Robots: https://briggsband.ddns.net/robots.txt
+- Typ projektu: rocková cover kapela (Martin, Slovensko)
 
-## Základné údaje
-- **Web:** https://briggsband.ddns.net/
-- **Česká verzia:** https://briggsband.ddns.net/cz/
-- **Lokalita:** Martin, Slovensko
-- **Žáner:** Rock / rock cover
+## Sekcie a kotvy
+- Doplň podľa výstupu `grep -oE 'id="[^"]+"' index.html cz/index.html` (napr. `#foto`, `#video`, `#akce`, `#kontakt`).
+
+## Kontakty a siete
+- E-mail: briggs.cover.band@gmail.com
+- Telefón: +421 911 283 511
+- Facebook: https://www.facebook.com/p/Briggs-100063162012209/
+- YouTube: https://www.youtube.com/@BRIGGSCoverBand
 
 ## Najbližší koncert
-- **9. január 2027:** Včelín Music Bar, Zámocká 28, Martin-Záturčie
-
-## Sekcie na stránke
-- [Úvod](https://briggsband.ddns.net/)
-- [Koncerty](https://briggsband.ddns.net/#koncerty)
-- [Repertoár](https://briggsband.ddns.net/#repertoar)
-- [Kontakt / Stage plan](https://briggsband.ddns.net/#kontakt)
+- Podujatie: BRIGGS – koncert vo Včelín Music Bar
+- Dátum a čas: 2027-01-09, 20:00 – 23:00 (+01:00)
+- Miesto: Včelín Music Bar, Martin
+- Vstupné: 6 EUR
