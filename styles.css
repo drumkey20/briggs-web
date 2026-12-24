@@ -953,3 +953,18 @@ footer .cookies-info {
     transition: none;
   }
 }
+.nav-close {
+  display: none;
+}
+
+#nav-menu:target .nav-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
